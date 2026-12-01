@@ -38,7 +38,7 @@ df_temp["TempC"] = df_temp["TempC"].str.replace(",", ".").astype(float)
 
 fileCmpGroups = os.path.join(sessionDir, f"comp_groups_{st.session_state.session_id}.csv")
 df_groups = pd.read_csv(fileCmpGroups)
-df_rating = pd.read_csv("files/Rating.csv", sep=";")
+df_rating = pd.read_csv("files/Rating1.csv", sep=";")
 
 # === Inizializza tabella dei risultati con TempF e TempC ===
 df_result = df_temp.copy()
@@ -215,36 +215,23 @@ st.markdown(
 
 # Un solo pulsante con key e callback
 label = "👁️ Preview Report" if not st.session_state.show_pdf else "❌ Close Preview"
-#st.button(label, on_click=toggle_pdf, key="toggle_pdf_btn")
+st.button(label, on_click=toggle_pdf, key="toggle_pdf_btn")
 
 # Visualizza PDF se attivo
-st.session_state.show_pdf = True
-    
 if st.session_state.show_pdf:
-    
     with open(pdfReport, "rb") as f:
-        st.download_button(
-            label="📄 Open Report in a new window",
-            data=f,
-            file_name="ReportRating.pdf",
-            mime="application/pdf"
-        )
+        base64_pdf = base64.b64encode(f.read()).decode("utf-8")
+        pdf_display = f'<iframe src="data:application/pdf;base64,{base64_pdf}" width="700" height="500" type="application/pdf"></iframe>'
+        st.markdown(pdf_display, unsafe_allow_html=True)
+
 # Separatore linea rossa
 st.markdown(
     """
-    <hr style="border: 0.5px solid red;">
+    <hr style="border: 1px solid red;">
     """,
     unsafe_allow_html=True
 )
-
-# Visualizza PDF se attivo
-#if st.session_state.show_pdf:
-#    with open(pdfReport, "rb") as f:
-#        base64_pdf = base64.b64encode(f.read()).decode("utf-8")
-#        pdf_display = f'<iframe src="data:application/pdf;base64,{base64_pdf}" width="700" height="500" type="application/pdf"></iframe>'
-#        st.markdown(pdf_display, unsafe_allow_html=True)
-
-
+#st.markdown("---")
 
 # Pulsante per scaricare il PDF
    
