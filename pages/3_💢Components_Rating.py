@@ -23,7 +23,7 @@ st.markdown(
 
 # --- STEP 1: Caricamento file dati statici ---
 df_desc = pd.read_csv("files/Rating_Desc.csv", sep= ";")  # contiene colonne: id, Cmp_material
-df_rating = pd.read_csv("files/Rating.csv", sep= ";")     # contiene colonne: id, TempF, R_150, ...
+df_rating = pd.read_csv("files/Rating1.csv", sep= ";")     # contiene colonne: id, TempF, R_150, ...
 
 #st.write("Colonne presenti in Rating_Desc.csv:", df_desc.columns.tolist())
 
@@ -51,7 +51,7 @@ df_filtrato = df_rating[df_rating["id"] == id_scelto].copy()
 df_filtrato["Temp_°C"] = ((df_filtrato["TempF"] - 32) * 5/9).round(1)
 
 # Elenco colonne da convertire (psi → MPa)
-colonne_rating = ["R_150", "R_300", "R_400", "R_600", "R_900", "R_1500", "R_2500", "R_4500"]
+colonne_rating = ["R_150", "R_300", "R_400", "R_600", "R_800", "R_900", "R_1500", "R_2500", "R_4500"]
 psi_to_bar = 0.0689476
 
 for col in colonne_rating:
