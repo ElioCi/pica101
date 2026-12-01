@@ -31,7 +31,7 @@ n_max = 3
 # === Caricamento file rating/materiali ===
 df_comp = pd.read_csv("files/Rating_Desc.csv", sep=";")
 component = df_comp["cmp_material"].dropna().unique()
-ratings = ['150', '300', '400', '600', '900', '1500', '2500', '4500']
+ratings = ['150', '300', '400', '600', '800', '900', '1500', '2500', '4500']
 
 # === Caricamento file gruppi salvati ===
 sessionDir = "sessions"
