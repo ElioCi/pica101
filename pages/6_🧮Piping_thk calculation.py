@@ -85,7 +85,7 @@ def calculate_mawp_for_group(group_row, results, thkcom_list, toll_row):
             #denom = D_mm - 2 * t * (TOL / 100 if code_toll <= 4 else 1)
             denom = D_mm - 2*t*Y
             MAWP = (2 * t * A * E * W) / denom   # MPa → bar dopo
-            st.write(f"D = {DN_label} -  t = {t} - MAWP = {MAWP}" )
+            st.write(f"D = {DN_label} - S = {A} - t = {t} - MAWP = {MAWP}" )
         status = "Ok" if MAWP >= P else "Fail"
 
         final_results.append({
